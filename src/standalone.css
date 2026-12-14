@@ -1,0 +1,4 @@
+/* Standalone web copy only. No Tableau Agent on Tableau Public: the right rail shows just the action plan. */
+.rail.right .tabs .tab:first-child { display: none; }
+/* Canvas fallback map (map2d.js) is flat: no 3D toggle */
+.fl-canvas .mapbtn.wide { display: none; }

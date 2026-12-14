@@ -1,21 +1,26 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <title>FaultLine: Climate Risk in a Mortgage Book</title>
+    <title>FaultLine</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href="src/styles.css" />
+    <link rel="stylesheet" href="src/standalone.css" />
   </head>
   <body>
     <div id="app"></div>
-    <!-- deck.gl (bundled; no CDN) for the 3D county map -->
+    <!-- deck.gl + county boundaries (bundled; no CDN) -->
     <script src="src/deck.min.js"></script>
+    <script src="src/us-counties.js"></script>
+    <script src="src/us-counties-new.js"></script>
     <script src="src/snapshot.js"></script>
     <script src="src/tableau-shim.js"></script>
     <script src="src/data.js"></script>
-    <script src="src/map3d.js"></script>
+    <script src="src/geo.js"></script>
+    <script src="src/map.js"></script>
+    <script src="src/map2d.js"></script>
     <script src="src/insights.js"></script>
-    <script src="src/analyst.js"></script>
+    <script src="src/agent.js"></script>
     <script src="src/ui.js"></script>
   </body>
 </html>

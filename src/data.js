@@ -92,9 +92,7 @@
           o[f.a] = NUMERIC.indexOf(f.a) >= 0 ? num(r[f.a]) : (r[f.a] == null ? null : String(r[f.a]));
         });
         return o;
-      }).filter(function (d) {
-        return typeof d.lon === 'number' && typeof d.lat === 'number' && d.lon < -60 && d.lat > 15;
-      });
+      }).filter(function (d) { return !!d.fips; });   // keep Pacific territories: totals match Tableau Agent
       derive();
       return FL.rows;
     });

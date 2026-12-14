@@ -3,11 +3,31 @@
 // drawing, camera and picking. Flat only: the 3D button is hidden. ?canvas=1 forces it in a normal browser.
 (function () {
   'use strict';
-  var FL = window.FL;
-  function hasWebGL2() {
-    try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; }
+  var FL = window.FL, KEY = 'fl-canvas';
+  function remembered() {
+    try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; }
   }
-  if (!FL || !FL.Map || (hasWebGL2() && !/[?&]canvas=1/.test(location.search))) { return; }
+  function hasWebGL2() {
+    try {
+      var gl = document.createElement('canvas').getContext('webgl2', { powerPreference: 'high-performance' });
+      return !!gl && !gl.isContextLost();
+    } catch (e) { return false; }
+  }
+  if (!FL || !FL.Map) { return; }
+  if (!/[?&]canvas=1/.test(location.search) && !remembered() && hasWebGL2()) {
+    // The probe can pass while deck.gl's own context still fails (Tableau Desktop): remember that and reload flat.
+    var defaults = window.deck && deck.Deck && deck.Deck.defaultProps, report = defaults && defaults.onError;
+    if (defaults) {
+      defaults.onError = function (err) {
+        if (report) { report(err); }
+        if (!/WebGL/i.test(String(err && err.message))) { return; }
+        try { localStorage.setItem(KEY, '1'); location.reload(); } catch (e) {
+          location.replace(location.pathname + (location.search ? location.search + '&' : '?') + 'canvas=1');
+        }
+      };
+    }
+    return;
+  }
   document.documentElement.classList.add('fl-canvas');
 
   var RAD = Math.PI / 180, KM = 111.32;
